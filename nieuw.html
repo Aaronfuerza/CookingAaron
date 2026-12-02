@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Recept opsturen - Aaron's Kookboek</title>
+    <link rel="icon" href="Pictures/Chefmuts.png" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Eigen CSS -->
+    <link rel="stylesheet" href="CSS/style.css" />
+  </head>
+
+  <body>
+    <!-- ======================================================
+         NAVBAR
+    ======================================================= -->
+
+    <header class="site-header">
+      <div class="navbar-kookboek">
+        <a href="index.html" class="navbar-logo">
+          <img src="Pictures/Chefmuts.png" alt="Koksmuts" class="chef-muts" />
+
+          <span>Aaron's <strong>Kookboek.</strong></span>
+        </a>
+
+        <!-- Streep met diamantje in het midden (zelfde als bij "Favoriete van de chef") -->
+        <div class="titel-versiering navbar-versiering">
+          <span></span>
+          <span class="diamant"></span>
+          <span></span>
+        </div>
+
+        <nav class="navbar-links" aria-label="Hoofdnavigatie">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="recepten.html">Recepten</a></li>
+            <li><a href="over.html">Over deze site</a></li>
+            <li><a href="nieuw.html" class="actief">Nieuw recept</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ======================================================
+         NIEUW RECEPT FORMULIER
+    ======================================================= -->
+
+    <main class="container mt-5 mb-5">
+      <section id="nieuw">
+        <h2>Recept opsturen</h2>
+
+        <p class="mb-4">
+          Heb je een lekker recept? Vul het formulier in en stuur het op. Ik
+          krijg het per e-mail en zet het daarna zelf op de site.
+        </p>
+
+        <!--
+          FormSubmit (gratis dienst) stuurt alles wat hier is ingevuld
+          naar mijn e-mail. Elk veld heeft een "name" nodig,
+          anders komt het niet mee in de mail.
+        -->
+        <form
+          action="https://formsubmit.co/Aartjeweb@hotmail.com"
+          method="POST"
+          enctype="multipart/form-data"
+        >
+          <!-- Instellingen voor FormSubmit (niet zichtbaar) -->
+          <input type="hidden" name="_subject" value="Nieuw recept voor Aaron's Kookboek" />
+          <input type="hidden" name="_template" value="table" />
+
+          <!-- Wie stuurt het op -->
+          <div class="mb-3">
+            <label for="afzender" class="form-label">Jouw naam (mag leeg blijven)</label>
+            <input type="text" id="afzender" name="Afzender" class="form-control" />
+          </div>
+          <!-- Naam -->
+          <div class="mb-3">
+            <label for="naam" class="form-label">Naam van het recept</label>
+            <input type="text" id="naam" name="Naam" class="form-control" required />
+          </div>
+
+          <!-- Categorie en type naast elkaar -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="categorie" class="form-label">Categorie</label>
+              <select id="categorie" name="Categorie" class="form-select">
+                <option>Hoofdgerecht</option>
+                <option>Bijgerecht</option>
+                <option>Dessert</option>
+                <option>Ontbijt</option>
+              </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="type" class="form-label">Type</label>
+              <select id="type" name="Type" class="form-select">
+                <option>Pasta</option>
+                <option>Kip</option>
+                <option>Vis</option>
+                <option>Vlees</option>
+                <option>Vegetarisch</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tijd, personen, moeilijkheid en sterren -->
+          <div class="row">
+            <div class="col-md-3 mb-3">
+              <label for="bereidingstijd" class="form-label">
+                Bereidingstijd (minuten)
+              </label>
+              <input
+                type="number"
+                id="bereidingstijd"
+                name="Bereidingstijd (minuten)"
+                class="form-control"
+                min="1"
+                value="30"
+                required
+              />
+            </div>
+
+            <div class="col-md-3 mb-3">
+              <label for="personen" class="form-label">Personen</label>
+              <input
+                type="number"
+                id="personen"
+                name="Personen"
+                class="form-control"
+                min="1"
+                value="4"
+                required
+              />
+            </div>
+
+            <div class="col-md-3 mb-3">
+              <label for="moeilijkheid" class="form-label">Moeilijkheid</label>
+              <select id="moeilijkheid" name="Moeilijkheid" class="form-select">
+                <option>Makkelijk</option>
+                <option>Gemiddeld</option>
+                <option>Moeilijk</option>
+              </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+              <label for="beoordeling" class="form-label">Beoordeling</label>
+              <select id="beoordeling" name="Beoordeling (sterren)" class="form-select">
+                <option value="5">★★★★★</option>
+                <option value="4">★★★★☆</option>
+                <option value="3">★★★☆☆</option>
+                <option value="2">★★☆☆☆</option>
+                <option value="1">★☆☆☆☆</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Beschrijving -->
+          <div class="mb-3">
+            <label for="beschrijving" class="form-label">Korte beschrijving</label>
+            <input type="text" id="beschrijving" name="Beschrijving" class="form-control" required />
+          </div>
+
+          <!-- Afbeelding -->
+          <div class="mb-3">
+            <label for="afbeelding" class="form-label">
+              Foto van het gerecht (mag leeg blijven)
+            </label>
+            <!-- FormSubmit stuurt dit mee als bijlage in de mail -->
+            <input
+              type="file"
+              id="afbeelding"
+              name="attachment"
+              class="form-control"
+              accept="image/*"
+            />
+          </div>
+
+          <!-- Ingrediënten -->
+          <div class="mb-3">
+            <label for="ingredienten" class="form-label">
+              Ingrediënten (één per regel)
+            </label>
+            <textarea
+              id="ingredienten"
+              name="Ingredienten"
+              class="form-control"
+              rows="6"
+              placeholder="400 gram Kipfilet&#10;2 stuks Eieren&#10;Zout en peper naar smaak"
+              required
+            ></textarea>
+            <div class="form-text">
+              Zet de hoeveelheid erbij, bijvoorbeeld "400 gram Kipfilet".
+            </div>
+          </div>
+
+          <!-- Bereidingsstappen -->
+          <div class="mb-3">
+            <label for="stappen" class="form-label">
+              Bereidingsstappen (één stap per regel)
+            </label>
+            <textarea
+              id="stappen"
+              name="Bereidingsstappen"
+              class="form-control"
+              rows="6"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Recept opsturen</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- ======================================================
+         FOOTER
+    ======================================================= -->
+
+    <footer class="site-footer">
+      <div class="footer-boven">
+        <div>
+          <div class="footer-logo">
+            <img src="Pictures/Chefmuts.png" alt="" />
+
+            <strong>Aaron's Kookboek.</strong>
+          </div>
+
+          <p>Mijn persoonlijke verzameling favoriete recepten.</p>
+        </div>
+
+        <nav aria-label="Footernavigatie">
+          <a href="index.html">Home</a>
+          <a href="recepten.html">Recepten</a>
+          <a href="over.html">Over deze site</a>
+          <a href="nieuw.html">Recept opsturen</a>
+        </nav>
+      </div>
+
+      <p class="footer-onder">&copy; 2026 Aaron's Kookboek</p>
+    </footer>
+
+  </body>
+</html>

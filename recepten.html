@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Alle recepten - Aaron's Kookboek</title>
+    <link rel="icon" href="Pictures/Chefmuts.png" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Eigen CSS -->
+    <link rel="stylesheet" href="CSS/style.css" />
+  </head>
+
+  <body>
+    <!-- ======================================================
+         NAVBAR (met zoekbalk, net als de homepage)
+    ======================================================= -->
+
+    <header class="site-header">
+      <div class="navbar-kookboek">
+        <!-- Logo links -->
+        <a href="index.html" class="navbar-logo">
+          <img src="Pictures/Chefmuts.png" alt="Koksmuts" class="chef-muts" />
+
+          <span>Aaron's <strong>Kookboek.</strong></span>
+        </a>
+
+        <!-- Navigatie -->
+        <nav class="navbar-links" aria-label="Hoofdnavigatie">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="recepten.html" class="actief">Recepten</a></li>
+            <li><a href="over.html">Over deze site</a></li>
+            <li><a href="nieuw.html">Nieuw recept</a></li>
+          </ul>
+        </nav>
+
+        <!-- Zoekfunctie -->
+        <div class="navbar-zoeken">
+          <input
+            type="search"
+            id="zoek-recept"
+            placeholder="Zoek een recept..."
+            aria-label="Zoek een recept"
+          />
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================
+         ALLE RECEPTEN
+    ======================================================= -->
+
+    <!-- Zelfde layout als de homepage, maar zonder zijbalk -->
+    <main class="pagina-layout zonder-zijbalk">
+      <div class="hoofd-kolom">
+        <section id="favorieten">
+          <div class="container">
+            <!-- Titel -->
+            <div class="favorieten-header">
+              <div class="favorieten-titel">
+                <h2>Alle recepten</h2>
+
+                <div class="titel-versiering">
+                  <span></span>
+                  <span class="diamant"></span>
+                  <span></span>
+                </div>
+
+                <!-- script.js zet hier hoeveel recepten er gevonden zijn -->
+                <p id="aantal-recepten"></p>
+              </div>
+              <button type="button" id="mijn-favorieten">Favorieten ♡</button>
+            </div>
+
+            <!-- ==============================================
+                 5. FILTER-SLIDER
+            =============================================== -->
+
+            <div class="filter-slider">
+              <!-- Vorige filtergroep -->
+              <button
+                type="button"
+                class="filter-terug"
+                aria-label="Vorige filtergroep"
+              >
+                ←
+              </button>
+
+              <!-- Eerste groep: categorieën -->
+              <div class="gerecht-filters">
+                <button
+                  type="button"
+                  class="categorie-knop"
+                  data-categorie="Alles"
+                >
+                  Alles
+                </button>
+
+                <button
+                  type="button"
+                  class="categorie-knop"
+                  data-categorie="Hoofdgerecht"
+                >
+                  Hoofdgerechten
+                </button>
+
+                <button
+                  type="button"
+                  class="categorie-knop"
+                  data-categorie="Bijgerecht"
+                >
+                  Bijgerechten
+                </button>
+
+                <button
+                  type="button"
+                  class="categorie-knop"
+                  data-categorie="Dessert"
+                >
+                  Desserts
+                </button>
+
+                <button
+                  type="button"
+                  class="categorie-knop"
+                  data-categorie="Ontbijt"
+                >
+                  Ontbijt
+                </button>
+              </div>
+
+              <!-- Tweede groep: type eten -->
+              <div class="type-filters">
+                <button type="button" class="type-knop" data-type="Pasta">
+                  Pasta
+                </button>
+
+                <button type="button" class="type-knop" data-type="Kip">
+                  Kip
+                </button>
+
+                <button type="button" class="type-knop" data-type="Vis">
+                  Vis
+                </button>
+
+                <button type="button" class="type-knop" data-type="Vlees">
+                  Vlees
+                </button>
+
+                <button type="button" class="type-knop" data-type="Vegetarisch">
+                  Vegetarisch
+                </button>
+              </div>
+
+              <!-- Volgende filtergroep -->
+              <button
+                type="button"
+                class="filter-volgende"
+                aria-label="Volgende filtergroep"
+              >
+                →
+              </button>
+            </div>
+
+            <!-- ==============================================
+                 6. RECEPTKAARTEN
+            =============================================== -->
+
+            <!--
+              Hier komen ALLE recepten, op alfabet.
+              (Op de homepage staat data-max, hier niet.)
+            -->
+
+            <div class="row" id="recepten-container"></div>
+
+            <!-- script.js maakt hier de knoppen 1, 2, 3... (15 recepten per pagina) -->
+            <div id="pagina-knoppen" class="pagina-knoppen"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ======================================================
+         FOOTER
+    ======================================================= -->
+
+    <footer class="site-footer">
+      <div class="footer-boven">
+        <div>
+          <div class="footer-logo">
+            <img src="Pictures/Chefmuts.png" alt="" />
+
+            <strong>Aaron's Kookboek.</strong>
+          </div>
+
+          <p>Mijn persoonlijke verzameling favoriete recepten.</p>
+        </div>
+
+        <nav aria-label="Footernavigatie">
+          <a href="index.html">Home</a>
+          <a href="recepten.html">Recepten</a>
+          <a href="over.html">Over deze site</a>
+          <a href="nieuw.html">Recept opsturen</a>
+        </nav>
+      </div>
+
+      <p class="footer-onder">&copy; 2026 Aaron's Kookboek</p>
+    </footer>
+
+    <!-- Eerst de recepten-data, dan dezelfde functies als de homepage -->
+    <script src="JS/recepten-data.js"></script>
+    <script src="JS/script.js"></script>
+  </body>
+</html>
