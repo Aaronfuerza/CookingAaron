@@ -1473,7 +1473,7 @@ const cacik = {
   beoordeling: 5,
   beschrijving:
     "Frisse Turkse yoghurtdip met geraspte komkommer, knoflook, verse dille, oregano en sumak. Een romig en verfrissend bijgerecht bij gegrild vlees, kip, rijst en Turks brood.",
-  afbeelding: "FotoFavorieten/Cacik.jpg",
+  afbeelding: "FotoFavorieten/cacik.jpg",
 
   personen: 4,
 
