@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Recept</title>
+    <link rel="icon" href="Pictures/Chefmuts.png" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Eigen CSS -->
+    <link rel="stylesheet" href="CSS/style.css" />
+  </head>
+
+  <body>
+    <!-- ======================================================
+         NAVBAR (zelfde als op de homepage)
+    ======================================================= -->
+
+    <header class="site-header">
+      <div class="navbar-kookboek">
+        <a href="index.html" class="navbar-logo">
+          <img src="Pictures/Chefmuts.png" alt="Koksmuts" class="chef-muts" />
+
+          <span>Aaron's <strong>Kookboek.</strong></span>
+        </a>
+
+        <!-- Streep met diamantje in het midden (zelfde als bij "Favoriete van de chef") -->
+        <div class="titel-versiering navbar-versiering">
+          <span></span>
+          <span class="diamant"></span>
+          <span></span>
+        </div>
+
+        <nav class="navbar-links" aria-label="Hoofdnavigatie">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="recepten.html" class="actief">Recepten</a></li>
+            <li><a href="over.html">Over deze site</a></li>
+            <li><a href="nieuw.html">Nieuw recept</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ======================================================
+         RECEPTPAGINA
+    ======================================================= -->
+
+    <main class="container mt-5 mb-5">
+      <!-- Terug naar de homepage -->
+      <a href="recepten.html" class="terug-knop">
+        ← Terug naar recepten
+      </a>
+
+      <!--
+        Deze pagina bevat lege plekken.
+
+        recept.js zoekt aan de hand van het ID in de URL
+        welk recept gekozen is en vult daarna deze velden.
+      -->
+      <div id="recept-detail">
+        <!-- ==============================================
+             BOVENKANT: FOTO LINKS, INFO RECHTS
+        =============================================== -->
+
+        <div class="recept-boven">
+          <!-- Foto + hartje -->
+          <div class="recept-foto">
+            <img id="recept-afbeelding" class="recept-afbeelding" alt="" />
+
+            <!-- Hartje: zelfde favorieten als op de homepage -->
+            <button
+              type="button"
+              id="favoriet-knop"
+              class="favoriet-knop"
+              aria-label="Favoriet wijzigen"
+            >
+              ♡
+            </button>
+          </div>
+
+          <!-- Info over het recept -->
+          <div class="recept-gegevens">
+            <!-- Wordt gevuld met gekozenRecept.categorie -->
+            <span id="recept-categorie" class="recept-categorie"></span>
+
+            <!-- Wordt gevuld met gekozenRecept.naam -->
+            <h1 id="recept-naam"></h1>
+
+            <div class="titel-versiering">
+              <span></span>
+              <span class="diamant"></span>
+              <span></span>
+            </div>
+
+            <!-- Sterren, worden gemaakt in recept.js -->
+            <p id="recept-beoordeling"></p>
+
+            <!-- Wordt gevuld met gekozenRecept.beschrijving -->
+            <p id="recept-beschrijving"></p>
+
+            <!-- Drie blokjes met de belangrijkste info -->
+            <div class="recept-feitjes">
+              <div class="feitje">
+                <span class="feitje-icoon"></span>
+                <strong id="recept-bereidingstijd"></strong>
+                <small>Bereidingstijd</small>
+              </div>
+
+              <div class="feitje">
+                <span class="feitje-icoon"></span>
+                <strong id="recept-moeilijkheid"></strong>
+                <small>Moeilijkheid</small>
+              </div>
+
+              <!-- Calculator voor personen -->
+              <div class="feitje">
+                <span class="feitje-icoon"></span>
+                <div class="personen-knoppen">
+                  <button
+                    type="button"
+                    id="personen-min"
+                    aria-label="Minder personen"
+                  >
+                    -
+                  </button>
+                  <strong id="recept-personen"></strong>
+                  <button
+                    type="button"
+                    id="personen-plus"
+                    aria-label="Meer personen"
+                  >
+                    +
+                  </button>
+                </div>
+                <small>Personen</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==============================================
+             ONDERKANT: INGREDIËNTEN EN BEREIDING
+        =============================================== -->
+
+        <div class="recept-onder">
+          <div class="recept-blok">
+            <h2>Ingrediënten</h2>
+
+            <!-- recept.js maakt hier automatisch <li>'s met een checkbox -->
+            <ul id="recept-ingredienten"></ul>
+          </div>
+
+          <div class="recept-blok">
+            <h2>Bereidingswijze</h2>
+
+            <!-- recept.js maakt hier automatisch genummerde <li>'s -->
+            <ol id="recept-stappen"></ol>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================
+         FOOTER (zelfde als op de homepage)
+    ======================================================= -->
+
+    <footer class="site-footer">
+      <div class="footer-boven">
+        <div>
+          <div class="footer-logo">
+            <img src="Pictures/Chefmuts.png" alt="" />
+
+            <strong>Aaron's Kookboek.</strong>
+          </div>
+
+          <p>Mijn persoonlijke verzameling favoriete recepten.</p>
+        </div>
+
+        <nav aria-label="Footernavigatie">
+          <a href="index.html">Home</a>
+          <a href="recepten.html">Recepten</a>
+          <a href="over.html">Over deze site</a>
+          <a href="nieuw.html">Recept opsturen</a>
+        </nav>
+      </div>
+
+      <p class="footer-onder">&copy; 2026 Aaron's Kookboek</p>
+    </footer>
+
+    <script src="JS/recepten-data.js"></script>
+    <script src="JS/recept.js"></script>
+  </body>
+</html>
